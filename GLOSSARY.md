@@ -1,33 +1,33 @@
 # Glossary
 
-Use these terms in the cookbook, runner, and reports. They describe the work, not the software interfaces.
+Use these terms in the cookbook, runner, and reports.
 
 ## Study design
 
 | Term | Meaning |
 | --- | --- |
-| **Study** | An investigation designed to answer a question or inform a decision. A study specifies what evidence it needs and what conclusions that evidence can support. |
+| **Study** | An investigation designed to answer a question or inform a decision. The study design specifies the evidence needed to answer the question. |
 | **Evaluation** | A procedure for assessing an application's behavior against defined criteria. A study can include several evaluations. |
 | **Criterion** | An aspect of behavior to assess, such as factual correctness or usefulness. |
 | **Rubric** | Instructions for applying one or more criteria consistently, often with examples or descriptions for each rating. |
-| **Evaluation case** | One unit of evaluation, such as a question, a conversation, or a task, with the input and context needed to assess it. Shorten to **case** where the meaning is clear. |
+| **Evaluation case** | One unit of evaluation, such as a question, a conversation, or a task, with the input and context needed to assess it. Use **case** when the context is clear. |
 | **Dataset** | A collection of cases selected for a defined purpose, such as development, a held-out comparison, or regression testing. |
 | **Reference** | Material used to assess an output, such as source evidence, a reference answer, or a set of acceptable outcomes. |
-| **Benchmark** | A documented evaluation protocol with defined cases, criteria, and reporting rules that support comparison. A dataset alone is not a benchmark. |
+| **Benchmark** | A documented evaluation protocol with defined cases, criteria, and reporting rules that support comparison. |
 
 ## Execution and measurement
 
 | Term | Meaning |
 | --- | --- |
 | **Application configuration** | The code, prompts, models, settings, tools, and data sources that determine how an application runs. |
-| **Baseline** | The configuration used as a point of comparison, not necessarily the one in production. |
-| **Candidate** | A configuration being assessed against a baseline. |
+| **Baseline** | A configuration used for comparison, such as the current release or a simpler method. |
+| **Candidate** | A configuration the evaluation compares with the baseline. |
 | **Run** | One execution of an evaluation for a specific application configuration and dataset. Compare runs to assess changes. |
-| **Trial** | One attempt to execute a case within a run. Repeating the same case adds a trial, not a case. |
+| **Trial** | One attempt to execute a case within a run. Count each repetition as a separate trial. |
 | **Evaluator** | A procedure that applies a criterion, such as a deterministic check, human assessment, or model-based assessment. |
 | **Annotation** | A recorded human judgment tied to an exact output and rubric version. It can include a rating or an explanation. |
 | **Score** | A result of applying a criterion to an individual output or trial. It can be a number, a category, or a pass or fail judgment. |
-| **Metric** | A defined quantitative measure, such as error rate or median response time. State how it is calculated and what it counts. |
+| **Metric** | A quantity computed from scores or measurements, such as error rate or median response time. State how it is calculated and what it counts. |
 | **Provenance** | Where a case, output, or judgment came from and what changed or produced it. |
 
 ## Reporting and operation
@@ -39,13 +39,13 @@ Use these terms in the cookbook, runner, and reports. They describe the work, no
 | **Decision record** | A record of a decision, the evidence supporting it, and what would cause it to be reconsidered. |
 | **Trace** | A record of events during an application execution, such as retrieval, tool calls, and timing. |
 | **Production monitoring** | Observation of a live application to detect changes that need investigation. |
-| **Regression case** | A case that reproduces a known failure in an affected configuration. A regression test checks whether the failure recurs. |
+| **Regression case** | A case that reproduces a known failure. A regression test checks whether the failure returns in a later configuration. |
 
 ## Writing conventions
 
 **Design** a study. **Curate** cases. **Run** an evaluation. **Score** an output. **Annotate** an output. **Compare** runs. **Report** results. **Monitor** production. **Reproduce** a failure.
 
-Use **reference answer**, not *ground truth*, for a proposed answer. Use **human judgment** for the act and **annotation** for the record. Use **run** for the execution and **comparison** for what relates runs.
+Use **reference answer** for a proposed answer, **annotation** for a recorded human judgment, and **comparison** for an analysis of two or more runs.
 
 ## Terminology references
 
