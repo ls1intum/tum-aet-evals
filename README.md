@@ -12,7 +12,7 @@
 
 TUM AET Evals is an open-source framework and methods cookbook for evaluating generative AI applications from development to production. It helps teams choose what to measure, interpret the evidence, and decide what to improve or whether a change is ready to release. **Nothing is implemented yet.** This README describes the planned design, and [Contributing](CONTRIBUTING.md) explains how to take part now.
 
-The central unit is a **study**. A study starts with a question or a decision, for example whether a faster version of a chatbot is ready to replace the current one. Comparing both on the same cases could show that the faster version misses relevant sources more often, so the team knows what to investigate before release.
+The central unit is a **study**. A study starts with a question or a decision, for example whether a faster model can replace the current one without losing quality. Comparing both on the same cases could show that the faster model matches on most cases but makes more errors on one kind of request, so the team knows what to investigate before release.
 
 <p align="center">
   <a href="docs/framework-light.svg#gh-light-mode-only"><img src="docs/framework-light.svg#gh-light-mode-only" width="480" alt="Diagram of TUM AET Evals. The cookbook supplies methods and their limits for study design. The runner runs or imports evaluations: it reads cases from a shared, versioned study and adds results. The study holds criteria, runs, annotations, and cases, and is the evidence for a decision record, such as to improve, release, or hold a change. If a change is released, production monitoring can add signals to the study, and a selected failure can become a regression case."></a>
