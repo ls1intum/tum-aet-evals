@@ -1,23 +1,31 @@
-# TUM AET Evals
+<p align="center">
+  <a href="docs/logo-light.svg#gh-light-mode-only"><img src="docs/logo-light.svg#gh-light-mode-only" width="72" height="72" alt="TUM AET Evals logo"></a>
+  <a href="docs/logo-dark.svg#gh-dark-mode-only"><img src="docs/logo-dark.svg#gh-dark-mode-only" width="72" height="72" alt="TUM AET Evals logo"></a>
+</p>
 
-TUM AET Evals is a framework and cookbook for evaluating and improving generative AI applications throughout their lifecycle. It covers the evidence teams need to choose a release, investigate a failure, and check a fix in production.
-
-> **Project status:** In design.
-
-A **study** starts with a question. Can a faster model meet the same quality requirements? Compare response time and output quality on the same cases. Report where the candidate meets the requirements, where it falls short, and which cases the comparison covers.
+<h1 align="center">TUM AET Evals</h1>
 
 <p align="center">
-  <a href="docs/framework-light.svg#gh-light-mode-only"><img src="docs/framework-light.svg#gh-light-mode-only" width="480" alt="Diagram of TUM AET Evals. The cookbook guides study design, and the runner reads cases from a shared, versioned study and adds results. The study holds criteria, runs, annotations, and cases, and is the evidence for a decision record. The decision record says what to watch in production. Production monitoring adds signals to the study, and a confirmed failure becomes a case."></a>
-  <a href="docs/framework-dark.svg#gh-dark-mode-only"><img src="docs/framework-dark.svg#gh-dark-mode-only" width="480" alt="Diagram of TUM AET Evals. The cookbook guides study design, and the runner reads cases from a shared, versioned study and adds results. The study holds criteria, runs, annotations, and cases, and is the evidence for a decision record. The decision record says what to watch in production. Production monitoring adds signals to the study, and a confirmed failure becomes a case."></a>
+  <strong>Evidence for decisions about generative AI applications</strong><br>
+  Applied Education Technologies, Technical University of Munich · In design
+</p>
+
+TUM AET Evals is a framework and cookbook for evaluating and improving generative AI applications throughout their lifecycle. It is designed to support decisions such as releasing or withholding a change, investigating a failure, and checking whether a fix holds in production.
+
+A **study** starts with a question or a decision. For example, can a faster model meet the same quality requirements? A study could compare response time and output quality on the same cases and report where the candidate meets the requirements, where it falls short, and which cases the comparison covers.
+
+<p align="center">
+  <a href="docs/framework-light.svg#gh-light-mode-only"><img src="docs/framework-light.svg#gh-light-mode-only" width="480" alt="Diagram of TUM AET Evals. The cookbook supplies methods and their limits for study design. The runner runs or imports evaluations: it reads cases from a shared, versioned study and adds results. The study holds criteria, runs, annotations, and cases, and is the evidence for a decision record, such as to release, hold, or investigate. After a release, production monitoring adds signals to the study, and a confirmed failure becomes a case."></a>
+  <a href="docs/framework-dark.svg#gh-dark-mode-only"><img src="docs/framework-dark.svg#gh-dark-mode-only" width="480" alt="Diagram of TUM AET Evals. The cookbook supplies methods and their limits for study design. The runner runs or imports evaluations: it reads cases from a shared, versioned study and adds results. The study holds criteria, runs, annotations, and cases, and is the evidence for a decision record, such as to release, hold, or investigate. After a release, production monitoring adds signals to the study, and a confirmed failure becomes a case."></a>
 </p>
 
 ## Scope
 
-- **Study design and datasets.** Define the question, criteria, and comparison. Include the context and references reviewers need. Use synthetic cases to reproduce failures. Use held-out cases to test changes beyond the development dataset. Use representative production samples to estimate how often problems occur.
-- **Evaluation runner.** Evaluate a whole application or one component, or import results from another tool. Record the dataset, application configuration, evaluator, and rubric versions for each run. Check that runs follow the same protocol before comparing them.
-- **Scoring and human annotation.** Use deterministic checks for behavior you can specify directly. Collect human annotations for criteria that require judgment. Compare model-based judgments with independent human ratings before using those judgments to inform a release.
-- **Reporting and release decisions.** Compare the candidate with the baseline. Record the release decision, the evidence behind it, and what to watch after rollout. Run fast checks in CI and use broader evaluations for decisions that need more evidence.
-- **Production monitoring and regression testing.** Track service health and output quality separately. Investigate changes in live behavior. Turn confirmed failures into regression cases and check whether fixes hold after release.
+- **Study design and datasets.** Define the question, criteria, and comparison, and choose methods that fit the question. Design cases, draw them from an existing dataset, or derive them from authorized observations, and record where each case came from. Select cases that match the claim: a held-out set tests whether a change generalizes, and estimating how often a problem occurs requires a representative sample. A synthetic case can reproduce a known failure without exposing restricted data, but it does not replace representative evidence.
+- **Evaluation runner.** Evaluate a whole application or one component, on new or recorded outputs, or import results from another tool. Record the dataset, application configuration, evaluator, and rubric versions for each run so others can check and reproduce the evaluation. Compare runs only when they follow the same protocol.
+- **Scoring and human annotation.** Choose an evaluator for each criterion: a deterministic check where the behavior can be specified, human annotation where it requires judgment, or a model-based evaluator once its agreement with independent human ratings is adequate for the decision.
+- **Reporting and decisions.** Compare a candidate with a baseline or with other candidates. Record each decision, the evidence behind it, and what would reopen it; for a release, also record what to watch after rollout. Fast checks can run in CI, and decisions that need more evidence can draw on broader evaluations.
+- **Production monitoring and regression testing.** Track service health and output quality separately, and investigate changes in live behavior. Capture a confirmed failure as a regression case, from the authorized observation or a synthetic reproduction, and check whether the fix holds after release.
 
 ## Evaluation reports
 
@@ -25,13 +33,11 @@ An **evaluation report** shows the evidence behind a decision. Its **scorecard**
 
 ## Cookbook and runner
 
-The **cookbook** explains when to use a method, how to apply it, and what conclusions it supports. The **runner** executes evaluations locally and in CI. Teams can start with one question and a small dataset.
+The **cookbook** explains which methods fit a question, how to apply them, and what conclusions they support. The **runner** executes evaluations locally, in CI, or alongside a deployment. Teams can start with one question and a small dataset.
 
-The framework is designed to run on premises. Version study definitions and shareable evidence with the project. Store restricted data in approved systems. Optional integrations can supply runs, annotations, or production signals.
+The framework is designed to run standalone and on premises. Version study definitions and shareable evidence with the project. Keep restricted data in approved systems and refer to it from the study without copying it. Optional integrations can supply runs, annotations, or production signals.
 
 ## Project and license
-
-A project of the Applied Education Technologies research group at the Technical University of Munich.
 
 [Glossary](GLOSSARY.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [Security](SECURITY.md)
 

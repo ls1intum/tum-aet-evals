@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">TUM AET Evals</title>
+  <!-- light variant. logo-light.svg and logo-dark.svg share geometry; only colors differ. -->
+  <!-- A baseline and a candidate, linked, inside one interval. -->
+  <path d="M19 9H9V55H19M45 9H55V55H45" fill="none" stroke="#1f2328" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23 32H41" stroke="#1f2328" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="23" cy="32" r="6.5" fill="#1f2328"/>
+  <circle cx="41" cy="32" r="6.5" fill="#0969da"/>
+</svg>
