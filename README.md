@@ -10,11 +10,9 @@
   Applied Education Technologies, Technical University of Munich · In design
 </p>
 
-TUM AET Evals is an open-source framework and methods cookbook for evaluating and improving generative AI applications throughout their lifecycle. It is organized around a versioned **study** that connects evaluation results, human judgment, and the decisions they inform, such as releasing or withholding a change, investigating a failure, or checking whether a fix holds. Nothing is implemented yet: this README describes the planned design, and [Contributing](CONTRIBUTING.md) explains how to take part now.
+TUM AET Evals is an open-source framework and methods cookbook for evaluating and improving generative AI applications throughout their lifecycle. It helps teams answer practical questions with evidence: is a change ready to release, why did something fail, and does a fix hold in production? Nothing is implemented yet: this README describes the planned design, and [Contributing](CONTRIBUTING.md) explains how to take part now.
 
-A study starts with a question or a decision. For example, can a faster model meet the same quality requirements? A study could compare response time and output quality on the same cases and report where the candidate meets the requirements, where it falls short, and which cases the comparison covers.
-
-Existing tools already run evaluations, collect annotations, and monitor production, and peer-reviewed work such as [ASSERT](https://aclanthology.org/2026.emnlp-industry.41/) ties reported results to written measurement specifications. The question this project tests is whether a practical workflow that keeps each decision with its versioned evidence leads to better-supported decisions across different applications, at an effort teams can sustain.
+A **study** starts with a question or a decision. For example, can a faster model meet the same quality requirements? A study could compare response time and output quality on the same cases and report where the candidate meets the requirements, where it falls short, and which cases the comparison covers.
 
 <p align="center">
   <a href="docs/framework-light.svg#gh-light-mode-only"><img src="docs/framework-light.svg#gh-light-mode-only" width="480" alt="Diagram of TUM AET Evals. The cookbook supplies methods and their limits for study design. The runner runs or imports evaluations: it reads cases from a shared, versioned study and adds results. The study holds criteria, runs, annotations, and cases, and is the evidence for a decision record, such as to release, hold, or investigate. After a release, production monitoring can add signals to the study, and a confirmed failure can become a regression case."></a>
