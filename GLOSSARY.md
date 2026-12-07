@@ -22,12 +22,13 @@ Use these terms in the cookbook, runner, and reports.
 | **Application configuration** | The code, prompts, models, settings, tools, and data sources that determine how an application runs. |
 | **Baseline** | A configuration used for comparison, such as the current release or a simpler method. |
 | **Candidate** | A configuration the evaluation compares with the baseline. |
-| **Run** | One execution of an evaluation for a specific application configuration, dataset version, and evaluator and rubric versions. A run can generate new outputs, score recorded ones, or import results from another tool. |
-| **Trial** | One attempt to execute a case within a run. Count each repetition as a separate trial. Trials of the same case are not independent observations. A trial that produces no usable output is a failed trial, not a low score. |
+| **Run** | One execution of an evaluation for a specific application configuration and dataset version. A run generates new outputs or imports outputs from another tool. It does not hold scores. Scores imported with the outputs become an imported assessment. A fresh run of the same evaluation is a **rerun**. |
+| **Trial** | One attempt to execute a case within a run. Count each repetition as a separate trial. Trials of the same case are not independent observations. A trial that fails because of infrastructure, the application or its configuration is a failed trial, not a low score. |
 | **Output** | What a trial produces for a case, such as a response, a conversation, an action, or a component result. |
 | **Evaluator** | A procedure that applies a criterion, such as a deterministic check, human judgment, or a model used as a judge. |
 | **Annotation** | A recorded human judgment of application behavior, tied to the exact outputs it judges and the rubric version. It can include a rating or an explanation. A summary of several annotations is a metric, not an annotation. |
-| **Score** | A result of applying a criterion to one output or to a pair of outputs for the same case. It can come from an automated evaluator or an annotation, and can be a number, a category, a preference, or a pass or fail judgment. |
+| **Assessment** | The scores from applying one automated evaluator version to recorded outputs. Human judgments are recorded as annotations. Scoring recorded outputs again is a **rescore**. It creates a new assessment and does not call the application. |
+| **Score** | A result of applying a criterion to one output or to a pair of outputs for the same case. It can come from an automated evaluator, as part of an assessment, or from an annotation, and can be a number, a category, a preference, or a pass or fail judgment. |
 | **Metric** | A quantity computed from scores or measurements, such as error rate or median response time. State how it is calculated, whether it counts cases or trials, and how trials of the same case are combined. |
 | **Provenance** | Where a case, output, or judgment came from and what changed or produced it. |
 
@@ -39,6 +40,7 @@ Use these terms in the cookbook, runner, and reports.
 | **Scorecard** | The part of an evaluation report that summarizes results by criterion. |
 | **Decision record** | A record of a decision, the evidence supporting it, and what would cause it to be reconsidered. |
 | **Trace** | A record of events during an application execution, such as retrieval, tool calls, and timing. |
+| **Signal source** | A source of observations recorded outside any study, such as user feedback or traces from production. It records its owner, how items are selected, and how they may be used. |
 | **Production monitoring** | Observation of a live application to detect changes that need investigation. |
 | **Regression case** | A case that reproduces a known failure. A regression test checks whether the failure returns in a later configuration. |
 
@@ -46,7 +48,7 @@ Use these terms in the cookbook, runner, and reports.
 
 **Design** a study. **Curate** cases. **Run** an evaluation. **Score** an output. **Annotate** an output. **Compare** runs. **Report** results. **Monitor** production. **Reproduce** a failure.
 
-Use **reference answer** for an answer accepted as correct for a case, **annotation** for a recorded human judgment, and **comparison** for an analysis of two or more runs.
+Use **reference answer** for an answer accepted as correct for a case, **annotation** for a recorded human judgment, and **comparison** for an analysis of two or more runs. Use **rerun** for a fresh run and **rescore** for scoring saved outputs again.
 
 ## Terminology references
 
