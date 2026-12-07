@@ -1,47 +1,52 @@
 # Glossary
 
-These terms describe the research and operational workflow, not an API or a file format. Use the same terms in the cookbook, runner, reports, and documentation.
+Use these terms in the cookbook, runner, and reports. They describe the work, not the software interfaces.
 
 ## Study design
 
 | Term | Meaning |
 | --- | --- |
-| **Study** | An investigation organized around a research question or a decision. Its design specifies the conditions, cases, evaluation methods, and what the evidence can support. A study can include multiple evaluations. |
-| **Evaluation** | A procedure for measuring or judging an application's behavior against defined criteria. An evaluation can assess one configuration or compare several. |
-| **Evaluation case** | One unit of evaluation, such as a question, a conversation, a task, or an artifact in context. A case can include inputs, constraints, and reference material. Use **case** where the context is clear. |
-| **Dataset** | A collection of cases used for a defined purpose, such as development, a held-out comparison, or regression testing. Record its version and how cases were selected. |
-| **Benchmark** | A documented evaluation protocol with defined cases, criteria, and reporting rules that supports comparisons. A dataset on its own is not a benchmark. |
-| **Reference** | The answer, source, artifact, or set of acceptable outcomes used to judge a result. Use **reference answer** for a proposed answer; do not call a model-drafted answer ground truth. |
+| **Study** | An investigation designed to answer a question or inform a decision. A study specifies what evidence it needs and what conclusions that evidence can support. |
+| **Evaluation** | A procedure for assessing an application's behavior against defined criteria. A study can include several evaluations. |
+| **Criterion** | An aspect of behavior to assess, such as factual correctness or usefulness. |
+| **Rubric** | Instructions for applying one or more criteria consistently, often with examples or descriptions for each rating. |
+| **Evaluation case** | One unit of evaluation, such as a question, a conversation, or a task, with the input and context needed to assess it. Shorten to **case** where the meaning is clear. |
+| **Dataset** | A collection of cases selected for a defined purpose, such as development, a held-out comparison, or regression testing. |
+| **Reference** | Material used to assess an output, such as source evidence, a reference answer, or a set of acceptable outcomes. |
+| **Benchmark** | A documented evaluation protocol with defined cases, criteria, and reporting rules that support comparison. A dataset alone is not a benchmark. |
 
 ## Execution and measurement
 
 | Term | Meaning |
 | --- | --- |
-| **Application configuration** | The versioned code, prompts, models, settings, tools, and data sources that determine how the application runs. |
-| **Baseline / candidate** | The reference configuration and the configuration under comparison. A baseline need not be the current production version. |
-| **Run** | One execution of a defined evaluation against one application configuration and dataset. Record the conditions and outcomes, including attempts that did not produce usable results. A comparison relates two or more runs. |
-| **Trial** | One attempt to execute a case under one application configuration. Repeating a case creates another trial, not another case. This is a runner term, not the name of the study. |
-| **Criterion / rubric** | A criterion states what to judge. A rubric defines the criteria and the instructions or anchors for applying them consistently. |
-| **Evaluator** | A procedure that applies a criterion, such as a deterministic check, a human assessment, or an LLM-as-judge. An automated scoring implementation is a **scorer**. |
-| **Annotation / rating** | An annotation is a recorded human judgment attached to the exact output and rubric version. A rating is a categorical or numeric judgment within that record. Retain independent judgments separately from any resolution. |
-| **Score / metric** | A score is the result of applying a criterion to an individual output or case execution. A metric is a defined quantitative measure, such as error rate or median response time. State how it is calculated and what it counts. |
-| **Reproducibility / replay** | Reproducibility requires enough information to check how a result was produced. Replay applies an evaluation to recorded outputs without generating them again. A new run can differ even under the same configuration. |
+| **Application configuration** | The code, prompts, models, settings, tools, and data sources that determine how an application runs. |
+| **Baseline** | The configuration used as a point of comparison, not necessarily the one in production. |
+| **Candidate** | A configuration being assessed against a baseline. |
+| **Run** | One execution of an evaluation for a specific application configuration and dataset. Compare runs to assess changes. |
+| **Trial** | One attempt to execute a case within a run. Repeating the same case adds a trial, not a case. |
+| **Evaluator** | A procedure that applies a criterion, such as a deterministic check, human assessment, or model-based assessment. |
+| **Annotation** | A recorded human judgment tied to an exact output and rubric version. It can include a rating or an explanation. |
+| **Score** | A result of applying a criterion to an individual output or trial. It can be a number, a category, or a pass or fail judgment. |
+| **Metric** | A defined quantitative measure, such as error rate or median response time. State how it is calculated and what it counts. |
+| **Provenance** | Where a case, output, or judgment came from and what changed or produced it. |
 
 ## Reporting and operation
 
 | Term | Meaning |
 | --- | --- |
-| **Evaluation report / scorecard** | The report presents results, limitations, and supporting evidence. The scorecard is its summary by criterion, not a single overall grade. |
-| **Decision record** | A record of a release or investigation decision, its supporting evidence, and what would reopen it. |
-| **Trace** | A record of what happened during an application execution, such as retrieval, tool use, model calls, and timing. A trace can help explain a result; it is not itself a quality judgment. |
-| **Production monitoring** | Observing an application in use to detect changes that warrant investigation. Keep service health and output quality distinct. |
-| **Regression / regression case** | A regression is a deterioration in behavior relative to an expected or previous result. A regression case captures a known failure mode; a regression test checks whether it recurs. |
-| **Provenance** | The origin and version of a case, output, or judgment, including changes made to it. A synthetic case derived from a production failure should document what it preserves and what it changes. |
+| **Evaluation report** | A presentation of results, supporting evidence, and limitations that readers can inspect. |
+| **Scorecard** | The part of an evaluation report that summarizes results by criterion. |
+| **Decision record** | A record of a decision, the evidence supporting it, and what would cause it to be reconsidered. |
+| **Trace** | A record of events during an application execution, such as retrieval, tool calls, and timing. |
+| **Production monitoring** | Observation of a live application to detect changes that need investigation. |
+| **Regression case** | A case that reproduces a known failure in an affected configuration. A regression test checks whether the failure recurs. |
 
-Use direct verbs: **design** a study, **curate** a dataset, **run** an evaluation, **annotate** an output, **compare** runs, **report** results, **monitor** production, and **reproduce** a failure.
+## Writing conventions
 
-## Term choices
+**Design** a study. **Curate** cases. **Run** an evaluation. **Score** an output. **Annotate** an output. **Compare** runs. **Report** results. **Monitor** production. **Reproduce** a failure.
 
-- From [Ichnaea](https://github.com/hephaestus-build/ichnaea), keep **case**, **trial**, and **run**, and use **baseline** for its **base**. Keep comparisons separate from runs. Keep **non-inferiority margin**, **A/A test**, and specific decision rules in the recipes that use them.
-- [Inspect](https://inspect.aisi.org.uk/tasks.html) calls a case a **sample** and separates [scorers from metrics](https://inspect.aisi.org.uk/metrics.html). [HELM](https://crfm.stanford.edu/2022/11/17/helm.html) uses **scenario** for a broader task and setting. Use **case** for the individual unit so it is distinct from a sample drawn for analysis.
-- [ACM SIGSOFT’s Empirical Standards](https://www2.sigsoft.org/EmpiricalStandards/) and the [NIST AI Risk Management Framework GenAI Profile](https://doi.org/10.6028/NIST.AI.600-1) inform the distinct roles of study design, evaluation, and monitoring.
+Use **reference answer**, not *ground truth*, for a proposed answer. Use **human judgment** for the act and **annotation** for the record. Use **run** for the execution and **comparison** for what relates runs.
+
+## Terminology references
+
+The [ACM SIGSOFT Empirical Standards](https://www2.sigsoft.org/EmpiricalStandards/) inform the use of **study** for the design and evidence behind a conclusion. [Inspect](https://inspect.aisi.org.uk/tasks.html) calls the individual unit a *sample* and separates [scorers from metrics](https://inspect.aisi.org.uk/metrics.html). [HELM](https://crfm.stanford.edu/2022/11/17/helm.html) distinguishes the broader scenario from the metric. [Langfuse](https://langfuse.com/docs/evaluation/core-concepts) uses datasets and experiment runs for offline evaluation and scores traces from production. [MLflow](https://mlflow.org/docs/latest/genai/eval-monitor) distinguishes evaluation, tracing, and monitoring. The [ACM SIGSOFT Empirical Standards](https://www2.sigsoft.org/EmpiricalStandards/) ground the distinction between a study and the evaluations it uses.
