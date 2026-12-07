@@ -1,6 +1,6 @@
 # ADR 0002: Evaluation records live with their application, and restricted evidence is referenced with its handling and availability facts
 
-**Status:** Proposed
+**Status:** Accepted
 **Date:** 2026-12-07
 **Authors:** Felix T.J. Dietrich
 **Builds on:** [ADR 0001](0001-a-study-organizes-the-inquiry.md)

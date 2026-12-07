@@ -1,6 +1,6 @@
-# ADR 0007: Reports show what each result can support, and separate machine results from human interpretation
+# ADR 0007: Reports lead with findings that cite their results, and keep results, findings, conclusions and decisions apart
 
-**Status:** Proposed
+**Status:** Accepted
 **Date:** 2026-12-07
 **Authors:** Felix T.J. Dietrich
 **Builds on:** [ADR 0001](0001-a-study-organizes-the-inquiry.md), [ADR 0002](0002-evaluation-records-live-with-their-application.md), [ADR 0005](0005-definitions-and-records-are-schema-validated-files.md), [ADR 0006](0006-runs-follow-a-protocol-declared-before-they-start.md)
@@ -20,7 +20,7 @@ Evaluation results are easy to misread. Common ways are:
 
 Good science also differs between studies. Paired designs do not fit observational data or studies that assign people. Scoring both orders applies only to pairwise judges. Several independent annotators are costly, and not every claim needs them.
 
-A CI gate, a release decision and a research conclusion are different acts by different people with different authority. Researchers will not fill in a limitations form on every run, and many of the facts a reader needs are already known to the tooling.
+What a check returned, what someone noticed in it, what a study concludes and what a team decides are different things. A gate result, a draft observation by a model, a researcher's conclusion and a release decision carry different authority, and readers misread evidence when the four are blurred. Researchers will not fill in a limitations form on every run, and many of the facts a reader needs are already known to the tooling.
 
 ## Decision drivers
 
@@ -29,7 +29,8 @@ A CI gate, a release decision and a research conclusion are different acts by di
 - A claim the evidence cannot support is visible, without blocking designs that legitimately differ.
 - Annotations and outcomes keep their independence, disagreement and missing values.
 - Statistical methods are chosen per study and grounded in worked examples, not fixed by the record format.
-- A reader sees a short result first and can drill down to the case, output, annotation and run behind it.
+- A reader sees the key findings first and can drill down to the results, cases, outputs, annotations and runs behind them.
+- Automation may draft, but automated output never counts as human endorsement or research sign-off.
 
 ## Considered options
 
@@ -42,15 +43,27 @@ A CI gate, a release decision and a research conclusion are different acts by di
 
 Option 3.
 
-### Who says what
+### Results, findings, conclusions and decisions
 
-Four kinds of statement are kept apart:
-- **Machine results:** assessments, computed numbers and gate outcomes.
-- **Human interpretation:** conclusions, written by a person and citing their evidence.
-- **Release decisions:** decision records made by a named role with release authority.
-- **Research sign-off:** approval of a study's conclusions for publication.
+- **Result:** what a check or an analysis returned, quantitative or qualitative. An assessment's scores, an estimate with its uncertainty, a set of coded themes and a gate result are all results.
+- **Finding:** a scoped observation or interpretation worth surfacing. It states its scope, cites the exact results and evidence that support it, and names its material limits. A finding is optional, and a report may have none.
+- **Conclusion:** a person's answer to a study question, with the label from [ADR 0001](0001-a-study-organizes-the-inquiry.md). It cites the findings and evidence it rests on. Research sign-off approves conclusions for publication.
+- **Decision:** an action, such as release or hold, recorded in a decision record by a role with the authority to take it. It cites the results, findings or conclusions it relied on.
 
-A gate outcome is never a conclusion or a release decision. A decision rule from [ADR 0001](0001-a-study-organizes-the-inquiry.md) can be marked as a gate. The tooling then writes an automatic record of each outcome, which cites the rule and its owner role and carries no sign-off.
+**Provenance and status stay visible.**
+- A finding can be drafted by a rule, a model or a person, and it records which.
+- A finding drafted by automation stays a draft until a named person endorses or rejects it.
+- Endorsing a finding is not research sign-off, and an automated draft never appears as endorsed.
+
+**Gates.**
+- A decision rule from [ADR 0001](0001-a-study-organizes-the-inquiry.md) can be marked as a gate.
+- Its gate result is a result. The tooling records it with the rule and the rule's owner role.
+- A gate result is never a conclusion. It is a decision only when the role with authority has adopted that rule as its decision for that scope, and the decision record says so.
+
+**Examples.**
+- **Speedup.** "The candidate is 30% faster overall" is a result. "The speedup is concentrated in short requests, on this dataset" is a finding, when per-length results support it, and it states that long requests were few.
+- **Expert interviews.** The coded segments from twelve expert interviews are annotations, and the themes built from them are results. "Experts distrusted feedback on code style in most interviews" is a finding. It cites the coded segments, states its scope of twelve interviews chosen on purpose, and names a limit, such as a single coder without adjudication.
+- **Release check.** "p95 latency within the declared margin on these 120 cases" is a gate result. The tooling may draft the finding "no latency regression detected on the fixed release dataset". Whether to release is a decision by the release owner.
 
 ### Captured automatically
 
@@ -64,7 +77,7 @@ Where the system has the facts, it records them without asking:
 - the validation scope of each judge and simulator,
 - method changes, the evidence cutoff and deviations from defaults.
 
-There is no per-run limitations form. People are asked only for a reason for deviating from a default, the label of an analysis, the claim of a conclusion, how a decision weighed its warnings, and sign-off.
+There is no per-run limitations form. People are asked only for a reason for deviating from a default, the label of an analysis, endorsement of findings they surface, the claim of a conclusion, how a decision weighed its warnings, and sign-off.
 
 ### Record invariants
 
@@ -79,7 +92,7 @@ Validation fails without these. Each allows the value unknown where a source can
   - These facts may be stated once for a whole collection and inherited.
   - Assignment to annotators is recorded as a plan made in advance, as a queue policy, or as unknown.
   - Adjudication is a separate record that cites the originals, and agreement is computed only from independent annotations.
-  - Qualitative coding is annotation against a versioned codebook. Themes built from codes are analysis results.
+  - Qualitative coding is annotation against a versioned codebook. Themes built from codes are results.
 - **Passive feedback,** such as thumbs or comments from users, is a signal, not an annotation, because it was not given under a rubric and an assignment.
 - **Outcomes measured on people** are their own records, defined by their target, a participant or a group. Each records:
   - the assignment and its unit,
@@ -121,8 +134,8 @@ The full list lives in the cookbook and grows with worked studies.
 
 ### Reports
 
-- **Order:** reports show a short result for the decision at hand first. Each number links down to the cases, outputs, annotations and runs behind it.
-- **No new numbers:** reports show only numbers stored in analysis and decision records, and never compute new results.
+- **Order:** reports may lead with key findings for the decision at hand. Each finding links to its results, and each result links down to the cases, outputs, annotations and runs behind it.
+- **No new numbers:** reports show only results stored in assessment and analysis records, and never compute new ones.
 - **No silent pooling:** results across versions that affect comparability are not pooled, unless an analysis pools them on purpose and says so.
 - **No grade:** there is no single confidence grade. A null result reads "not detected", unless a declared margin supports "no meaningful difference".
 - **Missing results:** reports show available, not applicable, not assessable and missing results separately.
@@ -135,7 +148,7 @@ A default becomes an invariant only through a new ADR that cites worked studies 
 ## Consequences
 
 - Good: researchers write intent once, and the tooling fills in what it knows.
-- Good: CI gates, release decisions and research conclusions cannot be mistaken for each other.
+- Good: results, findings, conclusions and decisions cannot be mistaken for each other, and automated drafts cannot pass as endorsed.
 - Good: no legitimate design is blocked, and every number traces to a record.
 - Good: disagreement, missing annotations and attrition stay visible.
 - Bad: a team can ignore warnings, and only the decision record shows it.
@@ -148,7 +161,9 @@ Not enforced. Planned checks:
 - schema validation rejects records that lack an invariant,
 - fixture studies trigger each warning, and tests check that it appears,
 - a report rendered twice from the same records is identical, and every number in it traces to a stored record,
-- a gate writes an automatic record with no sign-off, and a release decision without a named role is rejected.
+- a finding without cited results is rejected,
+- an automated draft finding shows its producer and its draft status, and never renders as endorsed,
+- a gate result is recorded with its rule and owner role, and a decision record without a role is rejected.
 
 Until then, pull request review checks these rules, starting with the records of the first worked studies.
 

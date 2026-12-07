@@ -33,11 +33,11 @@ An ADR records a decision and is not a changelog. When a decision changes, write
 
 | ADR | Decision | Status |
 | --- | --- | --- |
-| [0001](0001-a-study-organizes-the-inquiry.md) | A study organizes the inquiry, and evidence keeps exact provenance | Proposed |
-| [0002](0002-evaluation-records-live-with-their-application.md) | Evaluation records live with their application, and restricted evidence is referenced with its handling and availability facts | Proposed |
+| [0001](0001-a-study-organizes-the-inquiry.md) | A study organizes the inquiry, and evidence keeps exact provenance | Accepted |
+| [0002](0002-evaluation-records-live-with-their-application.md) | Evaluation records live with their application, and restricted evidence is referenced with its handling and availability facts | Accepted |
 | [0003](0003-the-documentation-site-uses-docusaurus.md) | The documentation site uses Docusaurus | Proposed |
-| [0004](0004-one-default-workflow-that-other-tools-join.md) | TUM AET Evals provides one default evaluation workflow that other tools join | Proposed |
-| [0005](0005-definitions-and-records-are-schema-validated-files.md) | Definitions and records are language-neutral files validated against published schemas | Proposed |
-| [0006](0006-runs-follow-a-protocol-declared-before-they-start.md) | Runs follow a protocol declared before they start, with the same records locally, in CI, on a schedule and by import | Proposed |
-| [0007](0007-reports-separate-machine-results-from-human-interpretation.md) | Reports show what each result can support, and separate machine results from human interpretation | Proposed |
-| [0008](0008-checking-saved-evidence-is-separate-from-rerunning.md) | Checking saved evidence is separate from rerunning, and a release states what a reader can check | Proposed |
+| [0004](0004-one-default-workflow-that-other-tools-join.md) | TUM AET Evals provides one default evaluation workflow that other tools join | Accepted |
+| [0005](0005-definitions-and-records-are-schema-validated-files.md) | Definitions and records are language-neutral files validated against published schemas | Accepted |
+| [0006](0006-runs-follow-a-protocol-declared-before-they-start.md) | Runs follow a protocol declared before they start, with the same records locally, in CI, on a schedule and by import | Accepted |
+| [0007](0007-reports-lead-with-findings-that-cite-their-results.md) | Reports lead with findings that cite their results, and keep results, findings, conclusions and decisions apart | Accepted |
+| [0008](0008-checking-saved-evidence-is-separate-from-rerunning.md) | Checking saved evidence is separate from rerunning, and a release states what a reader can check | Accepted |

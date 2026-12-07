@@ -1,6 +1,6 @@
 # ADR 0001: A study organizes the inquiry, and evidence keeps exact provenance
 
-**Status:** Proposed
+**Status:** Accepted
 **Date:** 2026-12-07
 **Authors:** Felix T.J. Dietrich
 
@@ -62,13 +62,13 @@ Option 3.
 
 ### Analyses and conclusions
 
-- **Analysis label:** each analysis is labelled confirmatory or exploratory, with the time the outcome data it uses were first observed relative to its plan.
+- **Analysis label:** each analysis is labelled confirmatory or exploratory, with the time the data it analyses were first seen relative to its plan.
   - The study itself has no label, because one study can hold both kinds.
   - A conclusion carries the weakest label of the analyses it rests on.
   - An analysis without a dated plan is exploratory by default, so a quick check needs no extra input.
 - **Decision rules (optional):** an analysis plan may state a measure, a margin or smallest meaningful effect with its reason, and the date it was declared. A comparison under such a rule records met, not met, or invalid with reasons.
-- **Conclusions** state their claim, link the questions they answer, and cite their evidence by exact reference. A conclusion is a human interpretation ([ADR 0007](0007-reports-separate-machine-results-from-human-interpretation.md)).
-- **Change log:** append-only and free of personal content. Each entry records what changed, why, and whether outcome data had been seen at that time. Deviations from a registered plan are entries here.
+- **Conclusions** answer the study's questions. Each states its claim and cites the findings and evidence it rests on by exact reference. Results, findings, conclusions and decisions are kept apart as [ADR 0007](0007-reports-lead-with-findings-that-cite-their-results.md) defines them.
+- **Change log:** append-only and free of personal content. Each entry records what changed, why, and whether results had been seen at that time. Deviations from a registered plan are entries here.
 
 ### Benchmarks and cases
 
@@ -127,11 +127,11 @@ A comparison lists the intended differences between configurations. It flags eve
 ### Runs, assessments and annotations
 
 - **A run never holds scores.** A run generates outputs or imports them.
-- **An assessment** applies one evaluator version to recorded outputs and cites both.
-- **A rescore** creates a new assessment from saved evidence. It never calls the application, and it reads only recorded content and the evaluator's own fixed environment. A fresh rerun is a new run.
-- **What an assessment needs:** recorded content, a recorded state snapshot, or the live environment. An assessment that needs the live environment is made during the run and is marked as not rescorable.
+- **An assessment** applies one automated evaluator version to saved outputs and cites both.
+- **A rescore** creates a new assessment from saved evidence. It never calls the application, and it reads only saved content and the evaluator's own fixed environment. A fresh rerun is a new run.
+- **What an assessment needs:** saved content, a saved state snapshot, or the live environment. An assessment that needs the live environment is made during the run and is marked as not rescorable.
 - **Score status:** a value, not applicable, not assessable (a required input is missing), evaluator failed, refused, or unknown from an imported source. Only a value is a score.
-- **Annotations and outcomes** are their own records. An annotation is a person's judgment of recorded content. An outcome is measured on people ([ADR 0007](0007-reports-separate-machine-results-from-human-interpretation.md)).
+- **Annotations and outcomes** are their own records. An annotation is a person's judgment of saved content. An outcome is measured on people ([ADR 0007](0007-reports-lead-with-findings-that-cite-their-results.md)).
 
 ### Method change
 
@@ -156,7 +156,7 @@ This includes a baseline reused from an earlier study. A replacement for a retir
 
 ## Confirmation
 
-Not enforced. A planned `validate` command will fail when any of these holds:
+Not enforced. A planned validation check will fail when any of these holds:
 - a reference does not resolve, its digest does not match, and no availability record explains why ([ADR 0002](0002-evaluation-records-live-with-their-application.md)),
 - a run record holds scores,
 - a reference answer is passed to an application,

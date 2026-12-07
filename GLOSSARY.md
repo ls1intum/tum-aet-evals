@@ -12,7 +12,7 @@ Use these terms in the cookbook, runner, and reports.
 | **Rubric** | Instructions for applying one or more criteria consistently, often with examples or descriptions for each rating. |
 | **Evaluation case** | One unit of evaluation, such as a question, a conversation, or a task, with the input and context needed to assess it. Use **case** when the context is clear. |
 | **Dataset** | A collection of cases selected for a defined purpose, such as development, a held-out comparison, or regression testing. |
-| **Reference** | Material used to assess an output, such as source evidence, a reference answer, or a set of acceptable outcomes. |
+| **Reference** | Material used to assess an output, such as source evidence, a reference answer, or a set of acceptable answers or end states. |
 | **Benchmark** | A documented evaluation protocol with defined cases, criteria, and reporting rules that support comparison. |
 
 ## Execution and measurement
@@ -25,10 +25,11 @@ Use these terms in the cookbook, runner, and reports.
 | **Run** | One execution of an evaluation for a specific application configuration and dataset version. A run generates new outputs or imports outputs from another tool. It does not hold scores. Scores imported with the outputs become an imported assessment. A fresh run of the same evaluation is a **rerun**. |
 | **Trial** | One attempt to execute a case within a run. Count each repetition as a separate trial. Trials of the same case are not independent observations. A trial that fails because of infrastructure, the application or its configuration is a failed trial, not a low score. |
 | **Output** | What a trial produces for a case, such as a response, a conversation, an action, or a component result. |
-| **Evaluator** | A procedure that applies a criterion, such as a deterministic check, human judgment, or a model used as a judge. |
-| **Annotation** | A recorded human judgment of application behavior, tied to the exact outputs it judges and the rubric version. It can include a rating or an explanation. A summary of several annotations is a metric, not an annotation. |
-| **Assessment** | The scores from applying one automated evaluator version to recorded outputs. Human judgments are recorded as annotations. Scoring recorded outputs again is a **rescore**. It creates a new assessment and does not call the application. |
+| **Evaluator** | An automated procedure that applies a criterion, such as a deterministic check or a model used as a judge. A person applying a criterion produces an annotation. |
+| **Annotation** | A recorded human judgment of saved content, such as an application's output or an interview transcript, tied to the exact content it judges and the rubric or codebook version. It can include a rating or an explanation. A summary of several annotations is a metric, not an annotation. |
+| **Assessment** | The scores from applying one automated evaluator version to saved outputs. Human judgments are recorded as annotations. Scoring saved outputs again is a **rescore**. It creates a new assessment and does not call the application. |
 | **Score** | A result of applying a criterion to one output or to a pair of outputs for the same case. It can come from an automated evaluator, as part of an assessment, or from an annotation, and can be a number, a category, a preference, or a pass or fail judgment. |
+| **Result** | What a check or an analysis returned, quantitative or qualitative, such as an estimate with its uncertainty, a set of coded themes, or a gate result. |
 | **Metric** | A quantity computed from scores or measurements, such as error rate or median response time. State how it is calculated, whether it counts cases or trials, and how trials of the same case are combined. |
 | **Provenance** | Where a case, output, or judgment came from and what changed or produced it. |
 
@@ -36,7 +37,9 @@ Use these terms in the cookbook, runner, and reports.
 
 | Term | Meaning |
 | --- | --- |
-| **Evaluation report** | A presentation of results, supporting evidence, and limitations that readers can inspect. |
+| **Finding** | A scoped observation or interpretation worth surfacing. It states its scope, cites the exact results and evidence that support it, and names its material limits. A finding drafted by automation stays a draft until a person endorses it. |
+| **Conclusion** | A person's answer to a study question, citing the findings and evidence it rests on. |
+| **Evaluation report** | A presentation of findings, results, supporting evidence, and limitations that readers can inspect. |
 | **Scorecard** | The part of an evaluation report that summarizes results by criterion. |
 | **Decision record** | A record of a decision, the evidence supporting it, and what would cause it to be reconsidered. |
 | **Trace** | A record of events during an application execution, such as retrieval, tool calls, and timing. |
@@ -48,7 +51,7 @@ Use these terms in the cookbook, runner, and reports.
 
 **Design** a study. **Curate** cases. **Run** an evaluation. **Score** an output. **Annotate** an output. **Compare** runs. **Report** results. **Monitor** production. **Reproduce** a failure.
 
-Use **reference answer** for an answer accepted as correct for a case, **annotation** for a recorded human judgment, and **comparison** for an analysis of two or more runs. Use **rerun** for a fresh run and **rescore** for scoring saved outputs again.
+Use **reference answer** for an answer accepted as correct for a case, **annotation** for a recorded human judgment, and **comparison** for an analysis of two or more runs. Use **rerun** for a fresh run and **rescore** for scoring saved outputs again. Keep **result**, **finding**, **conclusion**, and **decision** apart: a check returns a result, a finding cites results, a conclusion answers a study question, and a decision record records an action.
 
 ## Terminology references
 

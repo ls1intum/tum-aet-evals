@@ -1,6 +1,6 @@
 # ADR 0004: TUM AET Evals provides one default evaluation workflow that other tools join
 
-**Status:** Proposed
+**Status:** Accepted
 **Date:** 2026-12-07
 **Authors:** Felix T.J. Dietrich
 **Builds on:** [ADR 0001](0001-a-study-organizes-the-inquiry.md), [ADR 0002](0002-evaluation-records-live-with-their-application.md)
@@ -42,7 +42,7 @@ Option 1.
 - Assess.
 - Collect annotations or outcomes, when the study needs them.
 - Analyse and compare.
-- Report.
+- Report results and findings.
 - Conclude and decide.
 - Publish or archive, when the study calls for it.
 

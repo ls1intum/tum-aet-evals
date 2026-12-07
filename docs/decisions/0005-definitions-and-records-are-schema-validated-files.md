@@ -1,6 +1,6 @@
 # ADR 0005: Definitions and records are language-neutral files validated against published schemas
 
-**Status:** Proposed
+**Status:** Accepted
 **Date:** 2026-12-07
 **Authors:** Felix T.J. Dietrich
 **Builds on:** [ADR 0001](0001-a-study-organizes-the-inquiry.md), [ADR 0002](0002-evaluation-records-live-with-their-application.md)

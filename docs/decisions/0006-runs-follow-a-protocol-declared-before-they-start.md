@@ -1,6 +1,6 @@
 # ADR 0006: Runs follow a protocol declared before they start, with the same records locally, in CI, on a schedule and by import
 
-**Status:** Proposed
+**Status:** Accepted
 **Date:** 2026-12-07
 **Authors:** Felix T.J. Dietrich
 **Builds on:** [ADR 0001](0001-a-study-organizes-the-inquiry.md), [ADR 0002](0002-evaluation-records-live-with-their-application.md), [ADR 0004](0004-one-default-workflow-that-other-tools-join.md), [ADR 0005](0005-definitions-and-records-are-schema-validated-files.md)
@@ -18,7 +18,7 @@ An agent or a simulated user acts in an environment, such as a sandbox, a databa
 
 Runs cost money and time. They fail partway, get interrupted and get cut short on purpose. Hosted models retire mid-study. Generated code and agent actions can reach the host or a live system. Annotations can arrive weeks after the outputs.
 
-Results become hard to trust when nobody can tell a deliberate subset from an interrupted run, a failure from a missing result, an agent that hit its step limit from a crash, or a planned follow-up from one added after looking. An early or partial result is easily read as a final verdict.
+Results become hard to trust when nobody can tell a deliberate subset from an interrupted run, a failure from a missing result, an agent that hit its step limit from a crash, or a planned follow-up from one added after looking. An early or partial result is easily read as a final conclusion.
 
 ## Decision drivers
 
@@ -86,12 +86,12 @@ A planned or admitted trial without a state in a closed run is a validation erro
 - **By default, checks on pull requests are cheap and bounded:** deterministic checks, replay of saved evidence and small fixed samples.
 - **Broader paid runs** happen on relevant changes, on deliberate triggers, on a schedule or before a release. Each has a budget and a scope.
 - Skipped and not-run work is always visible, with its reason.
-- An interim result, from a partial run or an early look, is labelled interim. It never becomes a final quality claim.
+- An interim result, from a partial run or an early look, is labelled interim. A finding or conclusion that cites it carries the label, and it never becomes a final conclusion about quality.
 - Recurring runs name an owner role and a maximum age for their results. A result older than that is shown as stale.
 
-### Command results
+### Command exit states
 
-Commands tell apart these results: done, a declared gate not met, invalid definitions, incomplete and resumable, an environment problem, and refused by recorded facts. CI and agents act on these results without parsing text. The exact codes and output formats belong to the reference documentation.
+Commands tell apart these exit states: done, a declared gate not met, invalid definitions, incomplete and resumable, an environment problem, and refused by recorded facts. CI and agents act on these states without parsing text. The exact codes and output formats belong to the reference documentation.
 
 ### Isolation and secrets
 
