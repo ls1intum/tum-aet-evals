@@ -6,7 +6,7 @@ Use these terms in the cookbook, runner, and reports.
 
 | Term | Meaning |
 | --- | --- |
-| **Study** | An investigation designed to answer a question or inform a decision. The study design specifies the evidence needed to answer the question. |
+| **Study** | An investigation designed to answer a question or inform a decision. The study design specifies the evidence needed, such as evaluation runs, annotations, production signals, or evidence from people using the application, for example observed workflows or learning outcomes. |
 | **Evaluation** | A procedure for assessing an application's behavior against defined criteria. A study can include several evaluations. |
 | **Criterion** | An aspect of behavior to assess, such as factual correctness or usefulness. |
 | **Rubric** | Instructions for applying one or more criteria consistently, often with examples or descriptions for each rating. |
@@ -22,12 +22,13 @@ Use these terms in the cookbook, runner, and reports.
 | **Application configuration** | The code, prompts, models, settings, tools, and data sources that determine how an application runs. |
 | **Baseline** | A configuration used for comparison, such as the current release or a simpler method. |
 | **Candidate** | A configuration the evaluation compares with the baseline. |
-| **Run** | One execution of an evaluation for a specific application configuration and dataset. Compare runs to assess changes. |
-| **Trial** | One attempt to execute a case within a run. Count each repetition as a separate trial. |
-| **Evaluator** | A procedure that applies a criterion, such as a deterministic check, human assessment, or model-based assessment. |
-| **Annotation** | A recorded human judgment tied to an exact output and rubric version. It can include a rating or an explanation. |
-| **Score** | A result of applying a criterion to an individual output or trial. It can be a number, a category, or a pass or fail judgment. |
-| **Metric** | A quantity computed from scores or measurements, such as error rate or median response time. State how it is calculated and what it counts. |
+| **Run** | One execution of an evaluation for a specific application configuration, dataset version, and evaluator and rubric versions. A run can generate new outputs, score recorded ones, or import results from another tool. |
+| **Trial** | One attempt to execute a case within a run. Count each repetition as a separate trial; trials of the same case are not independent observations. A trial that produces no usable output is a failed trial, not a low score. |
+| **Output** | What a trial produces for a case, such as a response, a conversation, an action, or a component result. |
+| **Evaluator** | A procedure that applies a criterion, such as a deterministic check, human judgment, or a model used as a judge. |
+| **Annotation** | A recorded human judgment of application behavior, tied to the exact outputs it judges and the rubric version. It can include a rating or an explanation. A summary of several annotations is a metric, not an annotation. |
+| **Score** | A result of applying a criterion to one output or to a pair of outputs for the same case. It can come from an automated evaluator or an annotation, and can be a number, a category, a preference, or a pass or fail judgment. |
+| **Metric** | A quantity computed from scores or measurements, such as error rate or median response time. State how it is calculated, whether it counts cases or trials, and how trials of the same case are combined. |
 | **Provenance** | Where a case, output, or judgment came from and what changed or produced it. |
 
 ## Reporting and operation
@@ -45,8 +46,12 @@ Use these terms in the cookbook, runner, and reports.
 
 **Design** a study. **Curate** cases. **Run** an evaluation. **Score** an output. **Annotate** an output. **Compare** runs. **Report** results. **Monitor** production. **Reproduce** a failure.
 
-Use **reference answer** for a proposed answer, **annotation** for a recorded human judgment, and **comparison** for an analysis of two or more runs.
+Use **reference answer** for an answer accepted as correct for a case, **annotation** for a recorded human judgment, and **comparison** for an analysis of two or more runs.
 
 ## Terminology references
 
-The [ACM SIGSOFT Empirical Standards](https://www2.sigsoft.org/EmpiricalStandards/) inform the use of **study** for the design and evidence behind a conclusion. [Inspect](https://inspect.aisi.org.uk/tasks.html) calls the individual unit a *sample* and separates [scorers from metrics](https://inspect.aisi.org.uk/metrics.html). [HELM](https://crfm.stanford.edu/2022/11/17/helm.html) distinguishes the broader scenario from the metric. [Langfuse](https://langfuse.com/docs/evaluation/core-concepts) uses datasets and experiment runs for offline evaluation and scores traces from production. [MLflow](https://mlflow.org/docs/latest/genai/eval-monitor) distinguishes evaluation, tracing, and monitoring.
+**Standards.** The [ACM SIGSOFT Empirical Standards](https://www2.sigsoft.org/EmpiricalStandards/) inform the use of **study** for the design and evidence behind a conclusion.
+
+**Peer-reviewed research.** [HELM](https://openreview.net/forum?id=iO4LZibEqW) (TMLR, 2023) separates scenarios (task, domain, and language) from metrics (what to measure). [SPHERE](https://aclanthology.org/2025.findings-acl.70/) (Findings of ACL, 2025) documents who participates in an evaluation; here, annotators who judge application behavior are distinct from people whose use of the application provides evidence.
+
+**Software documentation.** These pages describe how current tools work, not research evidence. [Inspect](https://inspect.aisi.org.uk/tasks.html) calls the individual unit a *sample* and separates [scorers from metrics](https://inspect.aisi.org.uk/metrics.html). [Langfuse](https://langfuse.com/docs/evaluation/core-concepts) uses datasets and experiment runs for offline evaluation and scores traces from production. [MLflow](https://mlflow.org/docs/latest/genai/eval-monitor) groups evaluation and monitoring and uses tracing for both. Other tools name the same objects differently: a case corresponds to an Inspect *sample* or a Langfuse *dataset item*; an evaluator to a *scorer* in Inspect and MLflow, and a model-based evaluator is often called an *LLM judge*; a run to a Langfuse *experiment run* or an Inspect eval log; repeated trials to Inspect *epochs*; and a reference answer to an Inspect *target* or a Langfuse *expected output*.
