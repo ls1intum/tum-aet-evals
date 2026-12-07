@@ -6,11 +6,10 @@ TUM AET Evals is a framework and cookbook for evaluating and improving generativ
 
 A **study** starts with a question. Can a faster model meet the same quality requirements? Compare response time and output quality on the same cases. Report where the candidate meets the requirements, where it falls short, and which cases the comparison covers.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/framework-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/framework-light.svg">
-  <img alt="Diagram of TUM AET Evals. The cookbook guides study design, and the runner reads cases from a shared, versioned study and adds results. The study holds criteria, runs, annotations, and cases, and is the evidence for a decision record. The decision record says what to watch in production. Production monitoring adds signals to the study, and a confirmed failure becomes a case." src="docs/framework-light.svg" width="480">
-</picture>
+<p align="center">
+  <a href="docs/framework-light.svg#gh-light-mode-only"><img src="docs/framework-light.svg#gh-light-mode-only" width="480" alt="Diagram of TUM AET Evals. The cookbook guides study design, and the runner reads cases from a shared, versioned study and adds results. The study holds criteria, runs, annotations, and cases, and is the evidence for a decision record. The decision record says what to watch in production. Production monitoring adds signals to the study, and a confirmed failure becomes a case."></a>
+  <a href="docs/framework-dark.svg#gh-dark-mode-only"><img src="docs/framework-dark.svg#gh-dark-mode-only" width="480" alt="Diagram of TUM AET Evals. The cookbook guides study design, and the runner reads cases from a shared, versioned study and adds results. The study holds criteria, runs, annotations, and cases, and is the evidence for a decision record. The decision record says what to watch in production. Production monitoring adds signals to the study, and a confirmed failure becomes a case."></a>
+</p>
 
 ## Scope
 
