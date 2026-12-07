@@ -1,0 +1,7 @@
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Workstation files
+.DS_Store

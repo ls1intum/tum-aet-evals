@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite an archived release when available; otherwise identify the repository commit used."
+title: TUM AET Evals
+type: software
+authors:
+  - name: TUM Applied Education Technologies
+repository-code: "https://github.com/ls1intum/tum-aet-evals"
+license: MIT
+keywords:
+  - generative AI
+  - evaluation
+  - reproducibility
