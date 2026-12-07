@@ -5,3 +5,6 @@
 
 # Workstation files
 .DS_Store
+
+# Private local research notes
+/.context/
