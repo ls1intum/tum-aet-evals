@@ -21,21 +21,26 @@ A **study** starts with a question or a decision. For example, can a faster mode
 
 ## Scope
 
-- **Study design and datasets.** Define the question, criteria, and comparison, and choose methods that fit the question. Design cases, draw them from an existing dataset, or derive them from authorized observations, and record where each case came from. Select cases that match the claim: a held-out set tests whether a change generalizes, and estimating how often a problem occurs requires a representative sample. A synthetic case can reproduce a known failure without exposing restricted data, but it does not replace representative evidence.
-- **Evaluation runner.** Evaluate a whole application or one component, on new or recorded outputs, or import results from another tool. Record the dataset, application configuration, evaluator, and rubric versions for each run so others can check and reproduce the evaluation. Compare runs only when they follow the same protocol.
-- **Scoring and human annotation.** Choose an evaluator for each criterion: a deterministic check where the behavior can be specified, human annotation where it requires judgment, or a model-based evaluator once its agreement with independent human ratings is adequate for the decision.
-- **Reporting and decisions.** Compare a candidate with a baseline or with other candidates. Record each decision, the evidence behind it, and what would reopen it; for a release, also record what to watch after rollout. Fast checks can run in CI, and decisions that need more evidence can draw on broader evaluations.
-- **Production monitoring and regression testing.** Track service health and output quality separately, and investigate changes in live behavior. Capture a confirmed failure as a regression case, from the authorized observation or a synthetic reproduction, and check whether the fix holds after release.
+- **Design a study.** State the question and the claim the study should support. Define the criteria, the comparison, and the evidence the claim needs, and choose methods that fit the question.
+- **Curate cases.** Design cases, draw them from an existing dataset, or derive them from authorized observations. Record where each case came from and which situations the dataset covers. Select cases that match the claim: a held-out set tests whether a change generalizes, and estimating how often a problem occurs requires a representative sample. A synthetic case can reproduce a known failure without exposing restricted data, but it does not replace representative evidence.
+- **Run evaluations.** The **runner** evaluates a whole application or one component, on new or recorded outputs, or imports results from another tool. Each run records the dataset, application configuration, evaluator, and rubric versions so others can check and reproduce it.
+- **Score outputs.** Use automated evaluators where they are valid for a criterion: a deterministic check where the behavior can be specified, or a model-based evaluator once its agreement with independent human annotation is adequate for the decision.
+- **Annotate outputs.** Record human judgment where a criterion requires it. Annotate independently against a versioned rubric, report agreement between annotators, and keep disagreements visible.
+- **Compare and decide.** Compare a candidate with a baseline or with other candidates under the same protocol. Record the decision, the evidence behind it, and what would reopen it; for a release, also record what to watch after rollout.
+- **Monitor production.** Track service health and output quality separately, and investigate changes in live behavior.
+- **Reproduce failures.** Turn a confirmed failure into a regression case, and check whether the fix holds after release and in later configurations.
 
 ## Evaluation reports
 
 An **evaluation report** shows the evidence behind a decision. Its **scorecard** summarizes results by criterion, with counts, missing results, and uncertainty when the study supports an estimate. Readers can compare runs, examine production trends, and inspect outputs, annotations, and traces.
 
-## Cookbook and runner
+## Cookbook
 
-The **cookbook** explains which methods fit a question, how to apply them, and what conclusions they support. The **runner** executes evaluations locally, in CI, or alongside a deployment. Teams can start with one question and a small dataset.
+The **cookbook** explains which methods fit a question, how to apply them, and what conclusions they support. Teams can start with one question and a small dataset.
 
-The framework is designed to run standalone and on premises. Version study definitions and shareable evidence with the project. Keep restricted data in approved systems and refer to it from the study without copying it. Optional integrations can supply runs, annotations, or production signals.
+## Where it runs
+
+The framework is designed to run standalone and on premises: locally, in CI, or alongside a deployment. Version study definitions and shareable evidence with the project. Keep restricted data in approved systems and refer to it from the study without copying it. Optional integrations can supply runs, annotations, or production signals.
 
 ## Project and license
 
