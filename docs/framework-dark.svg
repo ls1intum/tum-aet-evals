@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="420" viewBox="0 0 480 420" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif">
+  <title id="title">TUM AET Evals: one shared study</title>
+  <desc id="desc">The cookbook supplies methods and the runner adds results to a shared, versioned study of criteria, runs, annotations, and cases. The study is the evidence for a decision record, which says what to watch in production. Production adds signals, and a confirmed failure becomes a case.</desc>
+  <!-- dark variant. framework-light.svg and framework-dark.svg share geometry and wording; only colors differ. Change both together. -->
+  <!-- Framework parts -->
+  <rect x="20.5" y="20.5" width="199" height="63" rx="8" fill="#151b23" stroke="#3d444d"/>
+  <text x="120.0" y="48" text-anchor="middle" font-size="16" font-weight="600" fill="#f0f6fc">Cookbook</text>
+  <text x="120.0" y="70" text-anchor="middle" font-size="15" fill="#9198a1">method guidance</text>
+  <rect x="260.5" y="20.5" width="199" height="63" rx="8" fill="#151b23" stroke="#3d444d"/>
+  <text x="360.0" y="48" text-anchor="middle" font-size="16" font-weight="600" fill="#f0f6fc">Runner</text>
+  <text x="360.0" y="70" text-anchor="middle" font-size="15" fill="#9198a1">offline evaluation</text>
+  <!-- Design and results into the study; cases out to the runner -->
+  <path d="M120 84 V133" stroke="#9198a1" stroke-width="1.5" fill="none"/>
+  <path d="M115 132 L120 140 L125 132 Z" fill="#9198a1"/>
+  <text x="128" y="117" text-anchor="start" font-size="15" fill="#9198a1">study design</text>
+  <path d="M330 140 V91" stroke="#9198a1" stroke-width="1.5" fill="none"/>
+  <path d="M325 92 L330 84 L335 92 Z" fill="#9198a1"/>
+  <text x="322" y="117" text-anchor="end" font-size="15" fill="#9198a1">cases</text>
+  <path d="M390 84 V133" stroke="#9198a1" stroke-width="1.5" fill="none"/>
+  <path d="M385 132 L390 140 L395 132 Z" fill="#9198a1"/>
+  <text x="398" y="117" text-anchor="start" font-size="15" fill="#9198a1">results</text>
+  <!-- The shared study; earlier versions stacked behind -->
+  <rect x="28.5" y="148.5" width="439" height="139" rx="10" fill="#1f2630" stroke="#3d444d"/>
+  <rect x="24.5" y="144.5" width="439" height="139" rx="10" fill="#1f2630" stroke="#3d444d"/>
+  <rect x="20.75" y="140.75" width="438.5" height="138.5" rx="10" fill="#151b23" stroke="#4493f8" stroke-width="1.5"/>
+  <text x="36" y="168" font-size="16" font-weight="600" fill="#f0f6fc">Study</text>
+  <text x="444" y="168" text-anchor="end" font-size="15" fill="#9198a1">versioned</text>
+  <rect x="36.75" y="184.75" width="196.5" height="32.5" rx="6" fill="#0d1117" stroke="#3d444d" stroke-width="1"/>
+  <text x="135" y="206" text-anchor="middle" font-size="15" fill="#f0f6fc">Criteria</text>
+  <rect x="246.75" y="184.75" width="196.5" height="32.5" rx="6" fill="#0d1117" stroke="#3d444d" stroke-width="1"/>
+  <text x="345" y="206" text-anchor="middle" font-size="15" fill="#f0f6fc">Runs</text>
+  <rect x="36.75" y="228.75" width="196.5" height="32.5" rx="6" fill="#0d1117" stroke="#3d444d" stroke-width="1"/>
+  <text x="135" y="250" text-anchor="middle" font-size="15" fill="#f0f6fc">Annotations</text>
+  <rect x="246.75" y="228.75" width="196.5" height="32.5" rx="6" fill="#0d1117" stroke="#f0883e" stroke-width="1.5"/>
+  <text x="345" y="250" text-anchor="middle" font-size="15" fill="#f0f6fc">Cases</text>
+  <!-- Evidence to the decision; production signals to the study; a confirmed failure becomes a case -->
+  <path d="M110 288 V329" stroke="#9198a1" stroke-width="1.5" fill="none"/>
+  <path d="M105 328 L110 336 L115 328 Z" fill="#9198a1"/>
+  <text x="118" y="317" text-anchor="start" font-size="15" fill="#9198a1">evidence</text>
+  <path d="M300 336 V295" stroke="#9198a1" stroke-width="1.5" fill="none"/>
+  <path d="M295 296 L300 288 L305 296 Z" fill="#9198a1"/>
+  <text x="292" y="317" text-anchor="end" font-size="15" fill="#9198a1">signals</text>
+  <path d="M420 336 V269" stroke="#f0883e" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+  <path d="M415 270 L420 262 L425 270 Z" fill="#f0883e"/>
+  <text x="412" y="307" text-anchor="end" font-size="15" fill="#f0883e">confirmed</text>
+  <text x="412" y="325" text-anchor="end" font-size="15" fill="#f0883e">failure</text>
+  <!-- Operation -->
+  <rect x="20.5" y="336.5" width="179" height="63" rx="8" fill="#151b23" stroke="#3d444d"/>
+  <text x="110.0" y="364" text-anchor="middle" font-size="16" font-weight="600" fill="#f0f6fc">Decision record</text>
+  <text x="110.0" y="386" text-anchor="middle" font-size="15" fill="#9198a1">release or fix</text>
+  <rect x="280.5" y="336.5" width="179" height="63" rx="8" fill="#151b23" stroke="#3d444d"/>
+  <text x="370.0" y="364" text-anchor="middle" font-size="16" font-weight="600" fill="#f0f6fc">Production</text>
+  <text x="370.0" y="386" text-anchor="middle" font-size="15" fill="#9198a1">live monitoring</text>
+  <path d="M200 368 H273" stroke="#9198a1" stroke-width="1.5" fill="none"/>
+  <path d="M272 363 L280 368 L272 373 Z" fill="#9198a1"/>
+  <text x="240" y="361" text-anchor="middle" font-size="15" fill="#9198a1">watch</text>
+</svg>
