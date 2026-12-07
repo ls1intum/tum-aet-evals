@@ -1,31 +1,33 @@
 # TUM AET Evals
 
-TUM AET Evals is a framework and cookbook for evaluating and improving generative AI applications throughout their lifecycle. It connects study design, reproducible evaluations, and production monitoring so researchers and engineering teams can make decisions they can defend with evidence.
+TUM AET Evals is a framework and cookbook for evaluating and improving generative AI applications throughout their lifecycle. It connects research methods with the decisions teams make about live systems: what to release, what to investigate, and what to change.
 
-> In design. This README describes the intended framework.
+> **Project status:** In design.
 
-## Design a study
+The starting point is a **study**, not a score. A team considering a faster model needs to know which tasks still work, where quality drops, and whether the speed gain is worth the trade-off. The evaluation should make clear which of those questions the evidence answers and which still need work.
 
-Start with a question or a decision. State the intended use, what could go wrong, and what evidence would change your mind. Curate a dataset of evaluation cases: inputs, context, and any reference material needed to judge the result. Use synthetic cases to catch specific failures, held-out cases to check whether changes hold beyond development, and representative samples to estimate how often a problem occurs in production.
+## Scope
 
-The **cookbook** explains when to use a method, how to apply it, and what its results can support. It covers deterministic checks, independent human annotation, model-based evaluation, and comparisons between application versions. Use proven methods where they fit the question; validate a model-based evaluator against human judgments before relying on it for a decision.
+- **Study design and datasets.** Define the question, criteria, and comparison. Curate cases with the context and references needed to judge them. Use synthetic cases to catch specific failures, held-out cases to check whether changes hold beyond development, and representative samples to estimate how often problems occur.
+- **Evaluation runner.** Run or import evaluations of whole applications or individual components. Record the dataset, application configuration, evaluator, and rubric versions so results can be checked and reproduced.
+- **Scoring and human annotation.** Use deterministic checks where possible and human judgment where needed. Check model-based evaluators against independent human ratings before relying on them. Keep disagreements and missing results visible.
+- **Reporting and release decisions.** Compare a baseline and candidate, inspect the cases behind a result, and keep a decision record that explains why a release is justified and what to watch after rollout. Use fast checks in CI and broader evaluations when a decision needs more evidence.
+- **Production monitoring and regression testing.** Track service health and output quality separately. Investigate changes in live behavior, reproduce confirmed failures as regression cases, and check whether fixes hold after release.
 
-## Run evaluations and inspect evidence
+## What the report should show
 
-The **runner** executes evaluations or imports results from another tool. Evaluate an application end to end or examine an individual component, such as retrieval or classification. Record the dataset, application configuration, evaluator, and rubric versions. Keep individual outputs, annotations, and failures. Compare runs to see what changed and whether they followed the same evaluation protocol.
+An **evaluation report** should let a reader inspect the evidence behind a decision. The **scorecard** summarizes results by criterion, with counts, missing results, and uncertainty where justified. Comparison and trend views help readers find what changed, then open the outputs, annotations, or traces behind the change.
 
-The **evaluation report** is more than a scorecard. The scorecard summarizes results by criterion, with counts, missing results, and uncertainty where justified. Comparison views show which cases improved or regressed, including differences hidden by an average. Open a case to inspect outputs, references, annotations, and traces where available. Trend views connect changes in production to the versions that served them. These views use the same evaluation records.
+## Cookbook and runner
 
-## Use results in development and production
+The **cookbook** is for choosing and applying methods: when they fit, how to use them, and what conclusions they support. The **runner** is for executing those evaluations locally and in CI. The aim is to let teams start with one question and a small dataset, then add evidence when it changes a decision.
 
-Run fast checks in CI and use broader comparisons to inform release decisions. Record what justified the decision, what to monitor after rollout, and when to investigate or roll back. Deployment remains the application's responsibility.
+Designed for standalone, on-premises use. Keep study definitions and shareable evidence versioned with the project, and restricted data in approved storage. Integrations can supply runs, annotations, or production signals without becoming a requirement for reproducing a result.
 
-Use production monitoring to distinguish service health, such as response time and errors, from output quality. Turn confirmed failures into regression cases. When a real case cannot be shared, reproduce the behavior with a synthetic case and record what changed. Verify the fix against the case and check whether it holds in production. Review stale cases, references, and evaluators as the application changes.
-
-## Keep studies portable
-
-Start with one evaluation and add evidence where it changes a decision. The framework is designed to run on premises without requiring a hosted evaluation platform. Keep study definitions and shareable evidence versioned with the project; keep restricted data in approved storage. Integrations can supply runs, annotations, or production signals without becoming a requirement for reproducing the evaluation.
+## Project and license
 
 A project of the Applied Education Technologies research group at the Technical University of Munich.
 
-[Glossary](GLOSSARY.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [Security](SECURITY.md) · [MIT License](LICENSE)
+[Glossary](GLOSSARY.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [Security](SECURITY.md)
+
+Copyright (c) 2026 TUM Applied Education Technologies. Licensed under the [MIT License](LICENSE).
