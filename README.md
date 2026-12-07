@@ -44,6 +44,6 @@ The framework will run **standalone on infrastructure you control**, including o
 
 ## Project and license
 
-[Glossary](GLOSSARY.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [Security](SECURITY.md)
+[Glossary](GLOSSARY.md) · [Decisions](docs/decisions/README.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [Security](SECURITY.md)
 
 Copyright (c) 2026 TUM Applied Education Technologies. Licensed under the [MIT License](LICENSE).
