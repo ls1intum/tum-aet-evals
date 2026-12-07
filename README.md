@@ -1,29 +1,31 @@
 # TUM AET Evals
 
-TUM AET Evals is a framework and cookbook for continuous evaluation of generative AI applications. It is designed around the study: a question worth answering, cases and methods that can answer it, and enough evidence for another team to check the conclusion. That evidence helps teams decide what to ship, what to investigate, and what to improve.
-
-Suppose a team wants to switch to a faster model. A useful evaluation shows which tasks still work, where quality drops, and what the latency gain costs in practice. It records the decision and what the comparison did not cover, then gives the team something concrete to check after release.
+TUM AET Evals is a framework and cookbook for evaluating and improving generative AI applications throughout their lifecycle. It connects study design, reproducible evaluations, and production monitoring so researchers and engineering teams can make decisions they can defend with evidence.
 
 > In design. This README describes the intended framework.
 
-## What the framework brings together
+## Design a study
 
-**Study design and datasets.** Say what you want to learn, which behavior matters, and what would count as convincing evidence. Start with a few targeted cases. Expand the dataset as new failure modes emerge, and keep an independent set of cases for comparisons that inform a release.
+Start with a question or a decision. State the intended use, what could go wrong, and what evidence would change your mind. Curate a dataset of evaluation cases: inputs, context, and any reference material needed to judge the result. Use synthetic cases to catch specific failures, held-out cases to check whether changes hold beyond development, and representative samples to estimate how often a problem occurs in production.
 
-**Reproducible evaluation.** The runner is designed to evaluate whole applications and individual steps, such as retrieval or classification. Record what actually ran: the cases, application configuration, and scoring criteria. Compare versions on the same cases so a change in the result can be investigated.
+The **cookbook** explains when to use a method, how to apply it, and what its results can support. It covers deterministic checks, independent human annotation, model-based evaluation, and comparisons between application versions. Use proven methods where they fit the question; validate a model-based evaluator against human judgments before relying on it for a decision.
 
-**Human judgment and automated scoring.** Use deterministic checks where the expected behavior can be specified directly, and human ratings for criteria that require judgment. Preserve differences between reviewers rather than replacing them with a single verdict. When a model acts as a judge, check it against independent human ratings for that use case. Keep each rating tied to the exact output and rubric it judged.
+## Run evaluations and inspect evidence
 
-**Scorecards and release decisions.** Show results by criterion, with case counts, missing results, and uncertainty where the study supports it. A fast check in CI and a larger pre-release comparison serve different purposes. The scorecard should make clear what the evidence supports and what still needs checking.
+The **runner** executes evaluations or imports results from another tool. Evaluate an application end to end or examine an individual component, such as retrieval or classification. Record the dataset, application configuration, evaluator, and rubric versions. Keep individual outputs, annotations, and failures. Compare runs to see what changed and whether they followed the same evaluation protocol.
 
-**Production monitoring and improvement.** Use live signals to investigate failures and changes in behavior. When a finding is confirmed, preserve what matters in a reproducible case and check that the fix holds after rollout. Regression cases tell you whether known failures recur; representative samples tell you how often problems occur in use.
+The **evaluation report** is more than a scorecard. The scorecard summarizes results by criterion, with counts, missing results, and uncertainty where justified. Comparison views show which cases improved or regressed, including differences hidden by an average. Open a case to inspect outputs, references, annotations, and traces where available. Trend views connect changes in production to the versions that served them. These views use the same evaluation records.
 
-## How teams would use it
+## Use results in development and production
 
-The **cookbook** gives students, researchers, and engineers worked examples for choosing methods, collecting evidence, and interpreting results. The **runner** makes those methods repeatable in local development and CI. A team can start with one small evaluation and add human review, release checks, or production sampling as the application grows.
+Run fast checks in CI and use broader comparisons to inform release decisions. Record what justified the decision, what to monitor after rollout, and when to investigate or roll back. Deployment remains the application's responsibility.
 
-The core is designed to run on premises. Keep study definitions and shareable evidence versioned with the project, and keep restricted data in approved storage. Integrations can supply runs, ratings, or monitoring signals without becoming a requirement for reproducing the evaluation.
+Use production monitoring to distinguish service health, such as response time and errors, from output quality. Turn confirmed failures into regression cases. When a real case cannot be shared, reproduce the behavior with a synthetic case and record what changed. Verify the fix against the case and check whether it holds in production. Review stale cases, references, and evaluators as the application changes.
+
+## Keep studies portable
+
+Start with one evaluation and add evidence where it changes a decision. The framework is designed to run on premises without requiring a hosted evaluation platform. Keep study definitions and shareable evidence versioned with the project; keep restricted data in approved storage. Integrations can supply runs, annotations, or production signals without becoming a requirement for reproducing the evaluation.
 
 A project of the Applied Education Technologies research group at the Technical University of Munich.
 
-[Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [Security](SECURITY.md) · [MIT License](LICENSE)
+[Glossary](GLOSSARY.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [Security](SECURITY.md) · [MIT License](LICENSE)
