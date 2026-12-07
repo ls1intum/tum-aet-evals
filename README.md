@@ -10,9 +10,9 @@
   Applied Education Technologies, Technical University of Munich · In design
 </p>
 
-TUM AET Evals is an open-source framework and methods cookbook for evaluating and improving generative AI applications throughout their lifecycle. It helps teams answer practical questions with evidence: is a change ready to release, why did something fail, and does a fix hold in production? Nothing is implemented yet: this README describes the planned design, and [Contributing](CONTRIBUTING.md) explains how to take part now.
+TUM AET Evals is an open-source framework and methods cookbook for evaluating and improving generative AI applications throughout their lifecycle. It helps teams decide with evidence whether a change is ready to release, why something failed, and whether a fix holds in production. Nothing is implemented yet. This README describes the planned design, and [Contributing](CONTRIBUTING.md) explains how to take part now.
 
-A **study** starts with a question or a decision. For example, can a faster model meet the same quality requirements? A study could compare response time and output quality on the same cases and report where the candidate meets the requirements, where it falls short, and which cases the comparison covers.
+The central unit is a study. A study starts with a question or a decision, for example whether a faster model meets the same quality requirements. It could compare response time and output quality on the same cases and report where the faster model meets the requirements, where it falls short, and which cases the comparison covers.
 
 <p align="center">
   <a href="docs/framework-light.svg#gh-light-mode-only"><img src="docs/framework-light.svg#gh-light-mode-only" width="480" alt="Diagram of TUM AET Evals. The cookbook supplies methods and their limits for study design. The runner runs or imports evaluations: it reads cases from a shared, versioned study and adds results. The study holds criteria, runs, annotations, and cases, and is the evidence for a decision record, such as to release, hold, or investigate. After a release, production monitoring can add signals to the study, and a confirmed failure can become a regression case."></a>
@@ -21,26 +21,26 @@ A **study** starts with a question or a decision. For example, can a faster mode
 
 ## Planned scope
 
-- **Design a study.** State the question or decision. Define what evidence would answer it and how to assess it.
-- **Curate cases.** Design cases, draw them from an existing dataset, or derive them from authorized records of real use. Record where each case came from and which situations the dataset covers. Match cases to the claim: targeted cases check specific behaviors, cases held out from development test whether a change carries over to the situations they cover, and estimating how often a problem occurs requires a representative sample of a defined population. A synthetic case can reproduce a known failure, but it does not replace representative evidence.
-- **Run evaluations.** The **runner** will evaluate a whole application or one component, generate new outputs or score recorded ones, or import results from another tool. Each run will record the dataset, application configuration, evaluator and rubric versions, sampling settings, and the outputs themselves, so others can check and re-score it even when rerunning a hosted or sampled model gives different outputs.
-- **Score automatically.** Use an automated evaluator where it is valid for the criterion: a deterministic check where the behavior can be specified, or a model-based evaluator once it agrees well enough with human judgment on cases like those it will score, including known failure types. Check it again when the evaluator or the application changes.
-- **Record human judgment.** Annotate against a versioned rubric, without knowing which configuration produced an output when comparing alternatives. When several annotators rate the same output independently, report chance-corrected agreement and how disagreements were resolved, and keep disagreements and missing judgments visible.
-- **Record decisions.** When a decision has alternatives, compare them on the same cases under the same protocol, with enough trials to separate a real difference from run-to-run variation. Record what was decided, the evidence behind it, and what would reopen it; for a release, also what to watch and who responds.
-- **Monitor production.** Track service health and output quality separately, scoring a stated sample of authorized traffic where outcomes are delayed or never observed. Operational signals, user feedback, and traces can each prompt an investigation, whether the cause lies in the application, its inputs, or a hosted dependency.
-- **Reproduce failures.** Turn a selected failure that can be reproduced into a regression case, referring to restricted records rather than copying them, and keep regression cases apart from representative samples. Replaying the case checks the fix in later configurations; monitoring after release checks whether it holds in real use.
+- Design a study around a question or decision, and define what evidence would answer it and how to assess it.
+- Curate cases by designing them, drawing them from an existing dataset, or deriving them from authorized records of real use. Each case records where it came from. The cases have to fit the claim. Estimating how often a problem occurs, for example, needs a representative sample.
+- Run evaluations on a whole application or a single component. The runner will generate new outputs, score recorded ones, or import results from other tools. Each run stores its outputs and the versions it used, so others can check and re-score it.
+- Score outputs automatically where a check is valid for the criterion. A model used as a judge is trusted only after it agrees well enough with human judgment on similar cases.
+- Record human judgment against a versioned rubric. When several people rate the same output, their agreement and disagreements stay visible.
+- Compare alternatives on the same cases under the same protocol, and record each decision with its evidence and what would reopen it.
+- Monitor production by tracking service health and output quality separately. Operational signals, user feedback, and traces can each start an investigation.
+- Turn a reproducible failure into a regression case and check that the fix holds in later versions and after release. Regression cases stay separate from representative samples.
 
 ## Evaluation reports
 
-An **evaluation report** will show the evidence behind a decision. Its **scorecard** will summarize results by criterion, with counts, failed trials and other missing results, and uncertainty for estimates and differences when the study supports them. Readers will be able to compare runs, examine production trends, and inspect outputs, annotations, and traces.
+An evaluation report will show the evidence behind a decision. Its scorecard will summarize results by criterion, including counts, failed or missing results, and uncertainty where the study supports an estimate. Readers will be able to open the outputs, annotations, and traces behind each number.
 
 ## Cookbook
 
-The **cookbook** will explain which methods fit a question, how to apply them, and what conclusions they support. Teams will be able to start with one question and a small dataset; the cookbook will say which conclusions a dataset of that size supports.
+The cookbook will explain which methods fit which questions, how to apply them, and what conclusions they support. It will also show how far a small first study can go, so teams can start with one question and a few cases.
 
 ## Where it runs
 
-The framework is designed to run standalone on infrastructure you control, including on premises: locally, in CI, or alongside a deployment. Version study definitions and shareable evidence with the project. Keep restricted data in approved systems and refer to it from the study without copying it. Optional integrations can supply runs, annotations, or production signals.
+The framework will run standalone on infrastructure you control, including on premises. It can run locally, in CI, or next to a deployment. Study definitions and shareable evidence are versioned with the project. Restricted data stays in approved systems, and the study refers to it without copying it. Integrations with other tools are optional.
 
 ## Project and license
 
