@@ -42,6 +42,13 @@ Use these terms in the cookbook, runner, and reports.
 | **Identity digest** | A digest of a declared projection of a case or definition. Under the same projection version, equal identity digests mean the same case or definition, whatever its file, ID, or formatting. |
 | **Digest profile** | The versioned rules that produce both digests: parse rules, projection members, the algorithm and the digest string. It stays at version 0 until the first worked studies have tested it. |
 | **Lasting commitment** | A change that others rely on to stay as written once merged, such as refining an accepted ADR, declaring a format stable, or changing machine output that scripts depend on. It needs an independent second review. |
+| **Resolved record** | The language-neutral, schema-validated definition that a study source evaluates to, one per mode. Plan, run, assess, analyse, and report read only resolved records. |
+| **Lock** | A committed record of the exact references and lookups a study resolved to. Only a separate, trusted step updates it. |
+| **Configuration phase** | The recorded step that evaluates a TypeScript study source into resolved records. It runs with no secrets and no network, takes inputs only through a declared context, and is evaluated more than once to detect nondeterminism. |
+| **Mode** | A named resolution of one study, such as a pull request check or a release run. A study declares which modes produce evidence. |
+| **Invariant core** | The members of a study that no mode may change, such as dataset identity, measures, evaluators, rubrics, judges, analyses, gates, margins, and configuration identity. |
+| **Extension manifest** | A static file that declares an extension's kind, inputs, credentials by name, network hosts, isolation, determinism, and materiality. It is read without running code. |
+| **Materiality** | What a change to an extension means for comparisons: a change of method, configuration, selection, or presentation. |
 
 ## Reporting and operation
 
