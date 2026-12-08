@@ -20,7 +20,10 @@ Use these terms in the cookbook, runner, and reports.
 | Term | Meaning |
 | --- | --- |
 | **Application configuration** | The code, prompts, models, settings, tools, and data sources that determine how an application runs. |
-| **Baseline** | A configuration used for comparison, such as the current release or a simpler method. |
+| **Baseline** | A configuration used for comparison, such as the current release or a simpler method. A baseline reused across comparisons is a saved baseline. |
+| **Saved baseline** | A baseline run of the current release on an approved case-set version, kept with its outputs, traces, configuration identity, protocol, and a snapshot of the content the application drew on. Later comparisons and rescores reuse it while it stays comparable. |
+| **Drift signal** | A recorded fact that a configuration may no longer behave as it did when its baseline was captured, such as a changed served model identity or a drift check that exceeded its tolerance. |
+| **Drift check** | A rerun of a saved baseline's configuration on a declared subset of cases in the current window, compared with the saved outputs. It detects drift since capture. It is not a variation check, which uses the same window and interleaving as the comparison it supports. |
 | **Candidate** | A configuration the evaluation compares with the baseline. |
 | **Run** | One execution of an evaluation for a specific dataset version and one application configuration, or several configurations whose trials the protocol interleaves in time. A run generates new outputs or imports outputs from another tool. It does not hold scores. Scores imported with the outputs become an imported assessment. A fresh run of the same evaluation is a **rerun**. |
 | **Trial** | One attempt to execute a case within a run. Count each repetition as a separate trial. Trials of the same case are not independent observations. A trial that fails because of infrastructure, the application or its configuration is a failed trial, not a low score. |
@@ -53,6 +56,10 @@ Use these terms in the cookbook, runner, and reports.
 | **Signal source** | A source of observations recorded outside any study, such as user feedback or traces from production. It records its owner, how items are selected, how they may be used, and when its detection channel was last verified to deliver. |
 | **Production monitoring** | Observation of a live application to detect changes that need investigation. |
 | **Regression case** | A case that reproduces a known failure. A regression test checks whether the failure returns in a later configuration. |
+| **Ordinary sample** | Production units drawn by a declared rule, as a census or a probability sample with recorded inclusion probabilities, and reviewed under a rubric. Only an ordinary sample supports a routine quality estimate. |
+| **Triage** | Acting on an incident or a feedback report to confirm a failure and, where useful, turn it into a regression case. Triage never feeds a quality rate. |
+| **Release rules** | The gates, margins, coverage floors, critical cases, warning handling, and rollback rules a standing study declares once and changes only by a new version. |
+| **Material exception** | A release decision that departs from the release rules, such as releasing on a gate result of not met or invalid. It needs a short written rationale. |
 
 ## Writing conventions
 
